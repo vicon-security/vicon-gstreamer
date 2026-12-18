@@ -1,0 +1,12 @@
+diff --git a/subprojects/gst-plugins-good/gst/rtpmanager/gstrtpjitterbuffer.c b/subprojects/gst-plugins-good/gst/rtpmanager/gstrtpjitterbuffer.c
+index eb3c662b65..88a4b46c1c 100644
+--- a/subprojects/gst-plugins-good/gst/rtpmanager/gstrtpjitterbuffer.c
++++ b/subprojects/gst-plugins-good/gst/rtpmanager/gstrtpjitterbuffer.c
+@@ -4687,6 +4687,7 @@ pause:
+     GstEvent *event;
+ 
+     JBUF_SIGNAL_QUERY (priv, FALSE);
++	JBUF_SIGNAL_QUEUE (priv); /* wake a chain() blocked on a full queue */
+     JBUF_UNLOCK (priv);
+ 
+     GST_DEBUG_OBJECT (jitterbuffer, "pausing task, reason %s",
