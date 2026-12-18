@@ -4687,6 +4687,7 @@ pause:
     GstEvent *event;
 
     JBUF_SIGNAL_QUERY (priv, FALSE);
+	JBUF_SIGNAL_QUEUE (priv); /* wake a chain() blocked on a full queue */
     JBUF_UNLOCK (priv);
 
     GST_DEBUG_OBJECT (jitterbuffer, "pausing task, reason %s",
